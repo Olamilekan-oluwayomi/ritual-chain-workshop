@@ -1,22 +1,96 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
+  /* Ink — the base register: a near-black with a blue undertone, not neutral gray */
+  --ink-950: #0a0d12;
+  --ink-900: #0f131a;
+  --ink-800: #151b24;
+  --ink-700: #1d2530;
+
+  /* Paper — warm, used sparingly for case-file accents */
+  --paper-100: #ede6d6;
+
+  /* Seal — oxblood wax-seal red, reserved for judgment moments: primary actions, errors */
+  --seal-600: #9c2b2b;
+  --seal-500: #b33636;
+  --seal-300: #d98c8c;
+
+  /* Brass — ledger rules, dividers, dates, chain/data accents */
+  --brass-500: #b98d3e;
+  --brass-300: #d9b66b;
+
+  /* Steel — in-progress / informational / selected states */
+  --steel-500: #5b7a99;
+  --steel-300: #8fa9c2;
+
+  --text-100: #f2efe9;
+  --text-400: #aab0bb;
+  --text-600: #6b7280;
+
+  --background: var(--ink-950);
+  --foreground: var(--text-100);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-ink-950: var(--ink-950);
+  --color-ink-900: var(--ink-900);
+  --color-ink-800: var(--ink-800);
+  --color-ink-700: var(--ink-700);
+
+  --color-paper-100: var(--paper-100);
+
+  --color-seal-600: var(--seal-600);
+  --color-seal-500: var(--seal-500);
+  --color-seal-300: var(--seal-300);
+
+  --color-brass-500: var(--brass-500);
+  --color-brass-300: var(--brass-300);
+
+  --color-steel-500: var(--steel-500);
+  --color-steel-300: var(--steel-300);
+
+  --color-text-100: var(--text-100);
+  --color-text-400: var(--text-400);
+  --color-text-600: var(--text-600);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-data);
 }
 
 body {
   background:
-    radial-gradient(60rem 60rem at 80% -10%, rgba(99, 102, 241, 0.12), transparent 60%),
-    radial-gradient(50rem 50rem at -10% 10%, rgba(16, 185, 129, 0.08), transparent 55%),
+    radial-gradient(42rem 32rem at 88% -8%, rgba(185, 141, 62, 0.1), transparent 60%),
+    radial-gradient(46rem 36rem at -8% 108%, rgba(156, 43, 43, 0.09), transparent 62%),
     var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* A dashed brass hairline — stands in for a tear-off perforation between sections */
+.ledger-rule {
+  border-top: 1px dashed color-mix(in srgb, var(--brass-500) 55%, transparent);
+}
+
+/* The one signature element: a rotated ruling stamp */
+.ruling-stamp {
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+  border: 1.5px solid color-mix(in srgb, var(--seal-500) 70%, transparent);
+  color: color-mix(in srgb, var(--seal-500) 85%, var(--text-100));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ruling-stamp {
+    transition: transform 0.2s ease;
+  }
+  .ruling-stamp:hover {
+    transform: rotate(-3deg) scale(1.03);
+  }
 }

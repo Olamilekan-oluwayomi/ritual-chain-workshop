@@ -158,7 +158,7 @@ export function CreateBountyForm({ onCreated }: { onCreated?: (bountyId: bigint)
           </div>
 
           {validation && (title || rubric || reward) ? (
-            <p className="text-xs text-amber-300">{validation}</p>
+            <p className="text-xs text-brass-300">{validation}</p>
           ) : null}
 
           <Button
@@ -170,7 +170,7 @@ export function CreateBountyForm({ onCreated }: { onCreated?: (bountyId: bigint)
           </Button>
 
           {!isConnected && (
-            <p className="text-xs text-zinc-500">Connect your wallet to create a bounty.</p>
+            <p className="text-xs text-text-600">Connect your wallet to create a bounty.</p>
           )}
 
           <TxStatus state={tx.state} error={tx.error} hash={tx.hash} explorerBase={explorerBase} />

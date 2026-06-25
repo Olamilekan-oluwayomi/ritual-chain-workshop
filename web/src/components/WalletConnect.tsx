@@ -56,11 +56,9 @@ export function WalletConnect() {
         {isPending ? "Connecting…" : "Connect Wallet"}
       </Button>
       {open && (
-        <div className="absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-xl border border-white/10 bg-zinc-900 shadow-xl">
+        <div className="absolute right-0 z-20 mt-2 w-52 overflow-hidden rounded-sm border border-white/10 bg-ink-800 shadow-xl">
           {list.length === 0 && (
-            <div className="px-3 py-2 text-xs text-zinc-500">
-              No wallet connectors found.
-            </div>
+            <div className="px-3 py-2 text-xs text-text-600">No wallet connectors found.</div>
           )}
           {list.map((connector) => (
             <button
@@ -69,7 +67,7 @@ export function WalletConnect() {
                 connect({ connector });
                 setOpen(false);
               }}
-              className="block w-full px-3 py-2 text-left text-sm text-zinc-200 hover:bg-white/10"
+              className="block w-full px-3 py-2 text-left text-sm text-text-100 hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none"
             >
               {connector.name}
             </button>

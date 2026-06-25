@@ -61,7 +61,7 @@ export function LoadBountyPanel({
 
         {recentIds.length > 0 && (
           <div>
-            <div className="mb-1 text-[11px] uppercase tracking-wide text-zinc-500">
+            <div className="mb-1 font-mono text-[11px] uppercase tracking-wide text-text-600">
               Recent
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -72,10 +72,10 @@ export function LoadBountyPanel({
                     setOverride(null);
                     load(id);
                   }}
-                  className={`rounded-lg px-2 py-1 font-mono text-xs ring-1 ring-inset transition-colors ${
+                  className={`rounded-sm px-2 py-1 font-mono text-xs ring-1 ring-inset transition-colors ${
                     selectedId?.toString() === id
-                      ? "bg-indigo-500/20 text-indigo-200 ring-indigo-500/40"
-                      : "bg-black/20 text-zinc-300 ring-white/10 hover:bg-white/10"
+                      ? "bg-steel-500/20 text-steel-300 ring-steel-500/40"
+                      : "bg-ink-900 text-text-400 ring-white/10 hover:bg-ink-700"
                   }`}
                 >
                   #{id}

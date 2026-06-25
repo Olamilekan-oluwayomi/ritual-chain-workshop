@@ -31,43 +31,58 @@ export default function Home() {
 
   return (
     <div className="min-h-full">
-      {/* Top nav */}
-      <header className="sticky top-0 z-10 border-b border-white/10 bg-zinc-950/70 backdrop-blur">
+      {/* Letterhead */}
+      <header className="sticky top-0 z-10 border-b border-brass-500/20 bg-ink-950/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2">
-            <div className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-indigo-500 to-emerald-400 text-sm font-bold text-zinc-950">
+          <div className="flex items-center gap-3">
+            <div className="grid h-9 w-9 place-items-center rounded-sm border border-brass-500/40 bg-ink-800 font-display text-sm font-semibold text-brass-300">
               AI
             </div>
             <div>
-              <h1 className="text-sm font-semibold leading-tight">AI Bounty Judge</h1>
-              <p className="text-[11px] leading-tight text-zinc-500">on {ritualChain.name}</p>
+              <h1 className="font-display text-sm font-semibold leading-tight tracking-wide">
+                AI Bounty Judge
+              </h1>
+              <p className="font-mono text-[10px] uppercase leading-tight tracking-[0.16em] text-text-600">
+                Docket · {ritualChain.name}
+              </p>
             </div>
           </div>
           <WalletConnect />
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         {/* Hero / explanation */}
-        <section className="mb-6">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Crowd-judged bounties, settled by AI.
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-zinc-400">
-            Submit answers to a bounty. After the deadline, Ritual AI ranks all submissions. The
-            bounty owner finalizes the winner.
+        <section className="relative mb-10">
+          <span className="ruling-stamp absolute -top-2 right-0 hidden rounded-full px-4 py-1.5 text-[10px] sm:block">
+            Advisory ruling only
+          </span>
+
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-brass-300">
+            Case procedure
           </p>
-          <div className="mt-3 flex flex-wrap gap-2 text-xs text-zinc-400">
-            <span className="rounded-full bg-white/5 px-3 py-1 ring-1 ring-inset ring-white/10">
-              AI review is advisory. The owner finalizes the winner.
-            </span>
-            <span className="rounded-full bg-white/5 px-3 py-1 ring-1 ring-inset ring-white/10">
-              All submissions are judged together after the deadline.
-            </span>
-            <span className="rounded-full bg-white/5 px-3 py-1 ring-1 ring-inset ring-white/10">
-              Only one winner receives the bounty reward.
-            </span>
-          </div>
+          <h2 className="mt-2 max-w-xl font-display text-3xl font-medium italic leading-[1.1] tracking-tight sm:text-4xl">
+            Bounties, argued by the crowd, ruled by AI.
+          </h2>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-text-400">
+            Submissions are exhibits. After the deadline, Ritual AI weighs every entry against
+            your rubric and hands down a ruling. The bounty owner still delivers the verdict.
+          </p>
+
+          <ul className="mt-6 flex flex-wrap gap-2 text-xs text-text-400">
+            <li className="rounded-sm border border-white/10 bg-ink-800 px-3 py-1.5">
+              <span className="mr-1.5 font-mono text-brass-300">§1</span>
+              The AI&apos;s ruling is advisory — the owner hands down the verdict.
+            </li>
+            <li className="rounded-sm border border-white/10 bg-ink-800 px-3 py-1.5">
+              <span className="mr-1.5 font-mono text-brass-300">§2</span>
+              Every submission is weighed together, only after the deadline closes.
+            </li>
+            <li className="rounded-sm border border-white/10 bg-ink-800 px-3 py-1.5">
+              <span className="mr-1.5 font-mono text-brass-300">§3</span>
+              One verdict, one winner — the reward stays locked until then.
+            </li>
+          </ul>
         </section>
 
         {!isContractConfigured && (
@@ -82,9 +97,12 @@ export default function Home() {
         )}
 
         {/* Dashboard: create + load */}
-        <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <CreateBountyForm onCreated={handleCreated} />
-          <LoadBountyPanel selectedId={selectedId} onSelect={setSelectedId} recentIds={ids} />
+        <section>
+          <div className="ledger-rule mb-5" />
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <CreateBountyForm onCreated={handleCreated} />
+            <LoadBountyPanel selectedId={selectedId} onSelect={setSelectedId} recentIds={ids} />
+          </div>
         </section>
 
         {/* Selected bounty */}
@@ -94,10 +112,11 @@ export default function Home() {
           </section>
         )}
 
-        <footer className="mt-10 border-t border-white/10 pt-4 text-xs text-zinc-600">
+        <footer className="mt-12 border-t border-white/10 pt-4 font-mono text-xs text-text-600">
           {contractAddress ? (
             <>
-              Contract <span className="font-mono">{shortenAddress(contractAddress, 6)}</span> ·
+              Filed on contract{" "}
+              <span className="text-brass-300">{shortenAddress(contractAddress, 6)}</span> ·
               Chain {ritualChain.id}
             </>
           ) : (
